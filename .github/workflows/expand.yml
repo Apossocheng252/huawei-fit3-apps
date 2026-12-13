@@ -1,0 +1,18 @@
+name: Expand
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o huawei-fit3-apps.zip
+          cp -a huawei-fit3-apps/. .
+          rm -rf huawei-fit3-apps huawei-fit3-apps.zip .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Expand sanitized FIT 3 apps"
+          git push
