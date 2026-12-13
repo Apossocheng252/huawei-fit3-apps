@@ -1,0 +1,30 @@
+<!-- 手表图片查看器 v3
+     选图页：卡片式转盘（中间大、两侧小，边缘露出一条边），表冠/滑动切换，点击进入缩放页
+     缩放页：滑动平移图片，表冠旋转缩放（屏幕中心为缩放中心），底部复位按钮 -->
+<div class="page">
+  <!-- ===== 选图页 ===== -->
+  <div if="{{!inZoom}}" class="select-page">
+    <text class="page-num">{{pageText}}</text>
+    <swiper ref="carousel" class="carousel" index="{{selIndex}}" loop="true" duration="350" onchange="onSelChange">
+      <div class="car-page" for="{{imgList}}">
+        <div class="card">
+          <image src="{{$item}}" class="card-img {{$idx === selIndex ? 'img-active' : 'img-dim'}}" onclick="enterZoom"></image>
+        </div>
+      </div>
+    </swiper>
+    <text class="hint">转动表冠选图 · 点击放大</text>
+  </div>
+
+  <!-- ===== 缩放页 ===== -->
+  <div else class="zoom-page" onclick="exitZoom">
+    <image src="{{zoomSrc}}" class="zoom-img"
+           style="width: {{zw}}px; height: {{zh}}px; left: {{zx}}px; top: {{zy}}px;"
+           onswipe="onSwipePan"></image>
+    <!-- 隐形 slider 接管表冠：转表冠改值 -> 换算缩放 -->
+    <slider ref="zoomSlider" class="zoom-slider" min="0" max="100" step="1"
+            value="{{zoomVal}}" onchange="onZoomChange"></slider>
+    <div class="reset-btn" onclick="resetZoom">
+      <text class="reset-text">恢复</text>
+    </div>
+  </div>
+</div>

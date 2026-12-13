@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.0",
+  "author": "",
+  "dependencies": {},
+  "description": "Lite Wearable image viewer (JS FA model)",
+  "license": "ISC",
+  "main": "",
+  "name": "watch-image-viewer-lite",
+  "version": "1.0.0"
+}

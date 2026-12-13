@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "MainAbility_label",
+      "value": "看视频"
+    },
+    {
+      "name": "MainAbility_desc",
+      "value": "手表无声视频播放"
+    }
+  ]
+}

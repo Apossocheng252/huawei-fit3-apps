@@ -1,0 +1,110 @@
+/* 手表图片查看器 v3 - FIT 3 408x480 */
+.page {
+  flex-direction: column;
+  width: 408px;
+  height: 480px;
+  background-color: #0a0a12;
+}
+
+/* ===== 选图页：卡片式转盘 ===== */
+.select-page {
+  flex-direction: column;
+  width: 408px;
+  height: 480px;
+  background-color: #0a0a12;
+  align-items: center;
+}
+
+.page-num {
+  width: 408px;
+  height: 48px;
+  font-size: 24px;
+  color: #e8e8f0;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.carousel {
+  width: 408px;
+  height: 360px;
+}
+
+.car-page {
+  width: 408px;
+  height: 360px;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 408px;
+  height: 340px;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-img {
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.img-active {
+  width: 300px;
+  height: 300px;
+  opacity: 1;
+}
+
+.img-dim {
+  width: 270px;
+  height: 270px;
+  opacity: 0.45;
+}
+
+.hint {
+  width: 408px;
+  height: 40px;
+  font-size: 16px;
+  color: #8a8a9a;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ===== 缩放页 ===== */
+.zoom-page {
+  width: 408px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.zoom-img {
+  object-fit: contain;
+  position: absolute;
+}
+
+.zoom-slider {
+  width: 408px;
+  height: 1px;
+  opacity: 0;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+}
+
+.reset-btn {
+  position: absolute;
+  width: 120px;
+  height: 44px;
+  left: 144px;
+  bottom: 24px;
+  background-color: rgba(60, 60, 80, 0.65);
+  border-radius: 22px;
+  justify-content: center;
+  align-items: center;
+}
+
+.reset-text {
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+}

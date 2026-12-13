@@ -1,0 +1,46 @@
+<!-- 海龟汤 v5（基于 v3 swiper 重做）
+选汤页：swiper 卡片转盘，卡片几乎全宽撑满屏幕（天然居中），点击卡片打开
+详情页：顶部返回按钮（移入圆形屏有效区），下方文字区 slider 接管表冠上下滚动（小说阅读器式，大字号） -->
+<div class="page">
+<!-- ===== 选汤页 ===== -->
+<div if="{{!inDetail}}" class="select-page">
+<text class="page-num">{{pageText}}</text>
+<swiper ref="soupSwiper" class="swiper" loop="false" duration="350" onchange="onSelChange">
+<div class="soup-page" for="{{soups}}">
+<div class="soup-card" onclick="openSoup">
+<text class="soup-num">{{$item.no}} / 20</text>
+<text class="soup-name">{{$item.name}}</text>
+<text class="soup-hint">点击查看</text>
+</div>
+</div>
+</swiper>
+<text class="hint">转动表冠选汤 · 点击打开</text>
+</div>
+
+<!-- ===== 详情页 ===== -->
+<div else class="detail-page">
+<div class="detail-topbar">
+<div class="back-btn" onclick="goBack">
+<text class="back-text">‹ 返回</text>
+</div>
+</div>
+<!-- list 是 Lite Wearable 原生支持表冠滚动的组件 -->
+<list ref="detailList" class="detail-list">
+<list-item>
+<text class="detail-title">{{curName}}</text>
+</list-item>
+<list-item>
+<text class="detail-label">【汤面】</text>
+</list-item>
+<list-item>
+<text class="detail-text">{{curSurface}}</text>
+</list-item>
+<list-item>
+<text class="detail-label">【汤底】</text>
+</list-item>
+<list-item>
+<text class="detail-text">{{curBottom}}</text>
+</list-item>
+</list>
+</div>
+</div>

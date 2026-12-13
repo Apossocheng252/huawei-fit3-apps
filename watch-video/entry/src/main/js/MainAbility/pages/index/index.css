@@ -1,0 +1,258 @@
+/* 看视频 - FIT3 408x480(逻辑像素,无 designWidth,同旧工程/官方示例)
+   黑底 + 一个蓝色,大按钮大热区,无装饰堆叠 */
+.page {
+  flex-direction: column;
+  width: 408px;
+  height: 480px;
+  background-color: #05060a;
+}
+
+.app-title {
+  width: 408px;
+  height: 44px;
+  font-size: 32px;
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 28px;
+}
+
+.foot-hint {
+  width: 408px;
+  height: 30px;
+  font-size: 18px;
+  color: #8a8d9c;
+  text-align: center;
+  margin-top: 6px;
+}
+
+.btn-blue {
+  background-color: #2f6fe4;
+}
+
+.btn-dark {
+  background-color: #22242f;
+}
+
+/* ===== 提示页 ===== */
+.msg-page {
+  flex-direction: column;
+  width: 408px;
+  height: 480px;
+  background-color: #05060a;
+  align-items: center;
+}
+
+.msg-title {
+  width: 368px;
+  height: 42px;
+  font-size: 28px;
+  color: #ffffff;
+  text-align: center;
+  margin-top: 34px;
+}
+
+.msg-text {
+  width: 368px;
+  height: 30px;
+  font-size: 20px;
+  color: #9a9dab;
+  text-align: center;
+}
+
+.big-btn {
+  width: 280px;
+  height: 68px;
+  border-radius: 34px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.big-btn-text {
+  font-size: 26px;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* ===== 列表页 ===== */
+.list-page {
+  flex-direction: column;
+  width: 408px;
+  height: 480px;
+  background-color: #05060a;
+  align-items: center;
+}
+
+.refresh-btn {
+  position: absolute;
+  top: 26px;
+  left: 312px;
+  width: 84px;
+  height: 48px;
+  border-radius: 24px;
+  background-color: #22242f;
+  justify-content: center;
+  align-items: center;
+}
+
+.refresh-text {
+  font-size: 20px;
+  color: #d6d9e4;
+  text-align: center;
+}
+
+.carousel {
+  width: 408px;
+  height: 356px;
+  margin-top: 6px;
+}
+
+.car-page {
+  width: 408px;
+  height: 356px;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  flex-direction: column;
+  width: 368px;
+  height: 340px;
+  border-radius: 24px;
+  background-color: #15161f;
+  align-items: center;
+}
+
+.cover {
+  width: 340px;
+  height: 212px;
+  border-radius: 16px;
+  background-color: #1e2029;
+  object-fit: cover;
+  margin-top: 14px;
+}
+
+.card-title {
+  width: 340px;
+  height: 42px;
+  font-size: 27px;
+  color: #ffffff;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.card-meta {
+  width: 340px;
+  height: 30px;
+  font-size: 19px;
+  color: #8a8d9c;
+  text-align: center;
+}
+
+/* ===== 播放页(绝对定位,尺寸固定防抖) ===== */
+.player-page {
+  width: 408px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.player-title {
+  position: absolute;
+  top: 10px;
+  left: 0px;
+  width: 408px;
+  height: 34px;
+  font-size: 22px;
+  color: #d6d9e4;
+  text-align: center;
+}
+
+.frame {
+  position: absolute;
+  top: 52px;
+  left: 0px;
+  width: 408px;
+  height: 288px;
+  object-fit: contain;
+  background-color: #000000;
+}
+
+.play-mark {
+  position: absolute;
+  top: 148px;
+  left: 156px;
+  width: 96px;
+  height: 96px;
+}
+
+.net-hint {
+  position: absolute;
+  top: 342px;
+  left: 0px;
+  width: 408px;
+  height: 26px;
+  font-size: 17px;
+  color: #e0a030;
+  text-align: center;
+}
+
+.prog-track {
+  position: absolute;
+  top: 372px;
+  left: 20px;
+  width: 368px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #2a2c38;
+}
+
+.prog-fill {
+  height: 8px;
+  border-radius: 4px;
+  background-color: #4da3ff;
+}
+
+.time-text {
+  position: absolute;
+  top: 386px;
+  left: 0px;
+  width: 408px;
+  height: 28px;
+  font-size: 19px;
+  color: #9a9dab;
+  text-align: center;
+}
+
+.crown-slider {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 408px;
+  height: 1px;
+  opacity: 0;
+}
+
+.ctrl-btn {
+  position: absolute;
+  top: 420px;
+  width: 168px;
+  height: 50px;
+  border-radius: 25px;
+  justify-content: center;
+  align-items: center;
+}
+
+.ctrl-left {
+  left: 20px;
+}
+
+.ctrl-right {
+  left: 220px;
+}
+
+.ctrl-text {
+  font-size: 23px;
+  color: #ffffff;
+  text-align: center;
+}

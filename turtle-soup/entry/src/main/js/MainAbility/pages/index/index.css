@@ -1,0 +1,136 @@
+/* 海龟汤 v6 - FIT 3 圆形屏 (408x408 内接正方形)，整体黑色 */
+.page {
+  flex-direction: column;
+  width: 408px;
+  height: 408px;
+  background-color: #000000;
+}
+
+/* ===== 选汤页 ===== */
+.select-page {
+  flex-direction: column;
+  width: 408px;
+  height: 408px;
+  background-color: #000000;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-num {
+  width: 408px;
+  height: 36px;
+  font-size: 22px;
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+}
+
+.swiper {
+  width: 408px;
+  height: 296px;
+}
+
+.soup-page {
+  width: 408px;
+  height: 296px;
+}
+
+/* 卡片全宽撑满，天然居中 */
+.soup-card {
+  width: 380px;
+  height: 280px;
+  background-color: #1a1a1a;
+  border-radius: 28px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-left: 14px;
+  margin-right: 14px;
+}
+
+.soup-num {
+  font-size: 18px;
+  color: #aaaaaa;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.soup-name {
+  font-size: 40px;
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+}
+
+.soup-hint {
+  font-size: 18px;
+  color: #888888;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.hint {
+  width: 408px;
+  height: 30px;
+  font-size: 16px;
+  color: #888888;
+  text-align: center;
+}
+
+/* ===== 详情页 ===== */
+.detail-page {
+  width: 408px;
+  height: 408px;
+  background-color: #000000;
+  flex-direction: column;
+}
+
+/* 顶部按钮栏：按钮向屏幕中心方向移入圆形屏有效区 */
+.detail-topbar {
+  width: 408px;
+  height: 60px;
+  justify-content: flex-start;
+  align-items: center;
+  padding-left: 120px;
+}
+
+.back-btn {
+  width: 130px;
+  height: 52px;
+  background-color: rgba(80, 80, 80, 0.55);
+  border-radius: 26px;
+  justify-content: center;
+  align-items: center;
+}
+
+.back-text {
+  font-size: 24px;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* 详情文字 list：Lite Wearable 原生支持表冠滚动
+   样式保持最简，不加 padding/margin/固定宽度，避免破坏 list 布局 */
+.detail-list {
+  width: 408px;
+  height: 348px;
+}
+
+.detail-title {
+  font-size: 32px;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+}
+
+.detail-label {
+  font-size: 24px;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.detail-text {
+  font-size: 28px;
+  color: #dddddd;
+  line-height: 38px;
+}

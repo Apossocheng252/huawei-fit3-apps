@@ -1,0 +1,62 @@
+<!-- 看视频 FIT3 408x480 liteWearable
+     无 video 组件、无可用音频:网络 JPEG 帧序列逐帧切换,无声播放。
+     三个视图互斥:提示页(加载/失败/为空) / swiper 列表 / 播放页,单页完成,不走路由。 -->
+<div class="page">
+
+  <!-- ===== 提示页:加载中 / 联网失败 / 清单为空 ===== -->
+  <div if="{{showMsg}}" class="msg-page">
+    <text class="app-title">看视频</text>
+    <text class="msg-title">{{msgTitle}}</text>
+    <text class="msg-text">{{msgText}}</text>
+    <text class="msg-text">{{msgText2}}</text>
+    <div if="{{showRetry}}" class="big-btn btn-blue" onclick="retry">
+      <text class="big-btn-text">重试</text>
+    </div>
+    <div class="big-btn btn-dark" onclick="playDemo">
+      <text class="big-btn-text">播放内置示例</text>
+    </div>
+    <text class="foot-hint">无声播放 · 表冠调进度</text>
+  </div>
+
+  <!-- ===== 列表页:左右滑动 / 转表冠查找,一卡一页 ===== -->
+  <div if="{{showList}}" class="list-page">
+    <text class="app-title">看视频</text>
+    <div class="refresh-btn" onclick="retry">
+      <text class="refresh-text">刷新</text>
+    </div>
+    <swiper ref="carousel" class="carousel" index="{{selIndex}}" loop="false" duration="300" onchange="onSelChange">
+      <div class="car-page" for="{{videos}}">
+        <div class="card" onclick="openCurrent">
+          <image src="{{$item.cover}}" class="cover" onclick="openCurrent"></image>
+          <text class="card-title">{{$item.title}}</text>
+          <text class="card-meta">{{$item.meta}}</text>
+        </div>
+      </div>
+    </swiper>
+    <text class="foot-hint">{{pageText}}</text>
+  </div>
+
+  <!-- ===== 播放页:点屏幕暂停/继续,表冠调进度 ===== -->
+  <div if="{{inPlayer}}" class="player-page" onclick="togglePlay">
+    <text class="player-title">{{curTitle}}</text>
+    <!-- 双 image:下层预加载下一帧,上层显示当前帧,减少切换闪白 -->
+    <image src="{{nextSrc}}" class="frame"></image>
+    <image src="{{frameSrc}}" class="frame" onerror="onFrameError"></image>
+    <image if="{{!playing}}" src="common/play.png" class="play-mark"></image>
+    <text class="net-hint">{{netHint}}</text>
+    <div class="prog-track">
+      <div class="prog-fill" style="width: {{progW}}px;"></div>
+    </div>
+    <text class="time-text">{{timeText}}</text>
+    <!-- 隐形 slider 接管表冠:转表冠改值 -> 按方向快进/快退(社区方案,同旧工程) -->
+    <slider ref="crown" class="crown-slider" min="0" max="1000" step="1"
+            value="{{crownVal}}" onchange="onCrown"></slider>
+    <div class="ctrl-btn btn-dark ctrl-left" onclick="backToList">
+      <text class="ctrl-text">返回</text>
+    </div>
+    <div class="ctrl-btn btn-blue ctrl-right" onclick="togglePlayBtn">
+      <text class="ctrl-text">{{playLabel}}</text>
+    </div>
+  </div>
+
+</div>

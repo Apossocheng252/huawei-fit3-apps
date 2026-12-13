@@ -1,0 +1,7 @@
+build/
+*.hap
+*.p12
+*.cer
+*.p7b
+*.keystore
+.env

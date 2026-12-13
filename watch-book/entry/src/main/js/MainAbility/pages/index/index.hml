@@ -1,0 +1,107 @@
+<!-- 手边书 FIT3 408x480 liteWearable
+     分页阅读,不依赖 native list 表冠滚动:点正文下一页,表冠(隐形 slider)
+     前后翻页,底部大按钮兜底。四个视图互斥:提示页 / 书架 / 阅读 / 目录,单页完成。 -->
+<div class="page">
+
+  <!-- ===== 提示页:加载中 / 联网失败 / 书架为空 ===== -->
+  <div if="{{showMsg}}" class="msg-page">
+    <text class="app-title">手边书</text>
+    <text class="msg-title">{{msgTitle}}</text>
+    <text class="msg-text">{{msgText}}</text>
+    <text class="msg-text">{{msgText2}}</text>
+    <div if="{{showRetry}}" class="big-btn btn-blue" onclick="retry">
+      <text class="big-btn-text">重试</text>
+    </div>
+    <div class="big-btn btn-dark" onclick="openDemo">
+      <text class="big-btn-text">读内置示例</text>
+    </div>
+    <text class="foot-hint">点正文翻页 · 表冠前后翻</text>
+  </div>
+
+  <!-- ===== 书架:左右滑动 / 转表冠选书,一卡一页 ===== -->
+  <div if="{{showShelf}}" class="shelf-page">
+    <text class="app-title">手边书</text>
+    <div class="refresh-btn" onclick="retry">
+      <text class="refresh-text">刷新</text>
+    </div>
+    <swiper ref="carousel" class="carousel" index="{{selIndex}}" loop="false" duration="300" onchange="onSelChange">
+      <div class="car-page" for="{{books}}">
+        <div class="card" onclick="openCurrent">
+          <!-- 封面两层:Lite image 无 onerror/alt,默认图垫底,网络图(cv>0)
+               或默认图(cv=0/示例)叠上;网络图失败时默认图仍可见(真机待验) -->
+          <div class="cover-box" onclick="openCurrent">
+            <image class="cover-img" src="common/cover-default.jpg" onclick="openCurrent"></image>
+            <image class="cover-img" src="{{$item.cover}}" onclick="openCurrent"></image>
+          </div>
+          <text class="card-title" onclick="openCurrent">{{$item.title}}</text>
+          <text class="card-meta">{{$item.meta}}</text>
+          <text class="card-prog">{{$item.prog}}</text>
+        </div>
+      </div>
+    </swiper>
+    <text class="foot-hint">{{pageText}}</text>
+  </div>
+
+  <!-- ===== 阅读页:点正文下一页,表冠前后翻,底部四个大按钮 ===== -->
+  <div if="{{inReader}}" class="reader-page">
+    <text class="ch-title">{{chTitle}}</text>
+    <div class="body-box" onclick="tapNext">
+      <text class="body" style="font-size: {{fontPx}}px; line-height: {{linePx}}px;" onclick="tapNext">{{bodyText}}</text>
+    </div>
+    <text class="prog-text">{{progText}}</text>
+    <!-- 浮层:加载中 / 失败重试 / 到头提示,不崩不丢正文 -->
+    <div if="{{showOverlay}}" class="overlay">
+      <text class="overlay-text">{{overlayText}}</text>
+      <div if="{{showOverlayBtn}}" class="overlay-btn btn-blue" onclick="overlayTap">
+        <text class="ctrl-text">{{overlayBtn}}</text>
+      </div>
+    </div>
+    <div class="ctrl-btn btn-dark ctrl-1" onclick="prevBtn">
+      <text class="ctrl-text">上页</text>
+    </div>
+    <div class="ctrl-btn btn-dark ctrl-2" onclick="openToc">
+      <text class="ctrl-text">目录</text>
+    </div>
+    <div class="ctrl-btn btn-dark ctrl-3" onclick="cycleFont">
+      <text class="ctrl-text">{{fontLabel}}</text>
+    </div>
+    <div class="ctrl-btn btn-dark ctrl-4" onclick="backToShelf">
+      <text class="ctrl-text">书架</text>
+    </div>
+  </div>
+
+  <!-- ===== 目录:一批 30 章,一屏 5 章大行,按钮/表冠翻 ===== -->
+  <div if="{{showToc}}" class="toc-page">
+    <text class="toc-title">目录</text>
+    <div class="toc-back" onclick="backToReader">
+      <text class="refresh-text">返回</text>
+    </div>
+    <text class="toc-info">{{tocInfo}}</text>
+    <div class="toc-rows">
+      <div class="toc-row" for="{{tocShow}}" onclick="tocTap({{$idx}})">
+        <text class="toc-row-text" onclick="tocTap({{$idx}})">{{$item.label}}</text>
+      </div>
+    </div>
+    <div if="{{showTocRetry}}" class="toc-retry btn-blue" onclick="tocRetry">
+      <text class="ctrl-text">重试</text>
+    </div>
+    <div class="ctrl-btn btn-dark ctrl-1" onclick="tocPrevBatch">
+      <text class="ctrl-text">前30</text>
+    </div>
+    <div class="ctrl-btn btn-dark ctrl-2" onclick="tocPrev">
+      <text class="ctrl-text">上页</text>
+    </div>
+    <div class="ctrl-btn btn-dark ctrl-3" onclick="tocNext">
+      <text class="ctrl-text">下页</text>
+    </div>
+    <div class="ctrl-btn btn-dark ctrl-4" onclick="tocNextBatch">
+      <text class="ctrl-text">后30</text>
+    </div>
+  </div>
+
+  <!-- 隐形 slider 接管表冠(阅读/目录共用,同旧工程社区方案):
+       转表冠改值 -> 按方向翻一页。书架时焦点给 swiper。 -->
+  <slider ref="crown" class="crown-slider" min="0" max="1000" step="1"
+          value="{{crownVal}}" onchange="onCrown"></slider>
+
+</div>

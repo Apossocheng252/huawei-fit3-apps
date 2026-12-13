@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "MainAbility_label",
+      "value": "图片查看器"
+    },
+    {
+      "name": "MainAbility_desc",
+      "value": "手表图片查看器"
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+/* 手边书 - FIT3 408x480(逻辑像素,无 designWidth,同旧工程/官方示例)
+   黑底护眼 + 一个蓝色,大按钮大热区,正文暖白,无装饰堆叠 */
+.page {
+  flex-direction: column;
+  width: 408px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.app-title {
+  width: 408px;
+  height: 44px;
+  font-size: 32px;
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 28px;
+}
+
+.foot-hint {
+  width: 408px;
+  height: 30px;
+  font-size: 18px;
+  color: #8a8d9c;
+  text-align: center;
+  margin-top: 6px;
+}
+
+.btn-blue {
+  background-color: #2f6fe4;
+}
+
+.btn-dark {
+  background-color: #22242f;
+}
+
+.crown-slider {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 408px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ===== 提示页 ===== */
+.msg-page {
+  flex-direction: column;
+  width: 408px;
+  height: 480px;
+  background-color: #000000;
+  align-items: center;
+}
+
+.msg-title {
+  width: 368px;
+  height: 42px;
+  font-size: 28px;
+  color: #ffffff;
+  text-align: center;
+  margin-top: 34px;
+}
+
+.msg-text {
+  width: 368px;
+  height: 30px;
+  font-size: 20px;
+  color: #9a9dab;
+  text-align: center;
+}
+
+.big-btn {
+  width: 280px;
+  height: 68px;
+  border-radius: 34px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.big-btn-text {
+  font-size: 26px;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* ===== 书架 ===== */
+.shelf-page {
+  flex-direction: column;
+  width: 408px;
+  height: 480px;
+  background-color: #000000;
+  align-items: center;
+}
+
+.refresh-btn {
+  position: absolute;
+  top: 26px;
+  left: 312px;
+  width: 84px;
+  height: 48px;
+  border-radius: 24px;
+  background-color: #22242f;
+  justify-content: center;
+  align-items: center;
+}
+
+.refresh-text {
+  font-size: 20px;
+  color: #d6d9e4;
+  text-align: center;
+}
+
+.carousel {
+  width: 408px;
+  height: 356px;
+  margin-top: 6px;
+}
+
+.car-page {
+  width: 408px;
+  height: 356px;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  flex-direction: column;
+  width: 340px;
+  height: 340px;
+  border-radius: 24px;
+  background-color: #15161f;
+  align-items: center;
+}
+
+/* 封面 144x192(与网站 240x320 同为 3:4,Lite image 无 object-fit 也不变形);
+   两张图绝对定位同位叠放,上层不设背景色,失败时别盖住默认图 */
+.cover-box {
+  width: 144px;
+  height: 192px;
+  margin-top: 10px;
+}
+
+.cover-img {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 144px;
+  height: 192px;
+  border-radius: 10px;
+}
+
+.card-title {
+  width: 308px;
+  height: 66px;
+  font-size: 27px;
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.card-meta {
+  width: 308px;
+  height: 26px;
+  font-size: 19px;
+  color: #9a9dab;
+  text-align: center;
+  margin-top: 2px;
+}
+
+.card-prog {
+  width: 308px;
+  height: 26px;
+  font-size: 19px;
+  color: #4da3ff;
+  text-align: center;
+}
+
+/* ===== 阅读页(绝对定位,尺寸固定防抖;正文区 376x356,分页常量按此算) ===== */
+.reader-page {
+  width: 408px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.ch-title {
+  position: absolute;
+  top: 6px;
+  left: 0px;
+  width: 408px;
+  height: 30px;
+  font-size: 20px;
+  color: #9a9dab;
+  text-align: center;
+}
+
+.body-box {
+  position: absolute;
+  top: 40px;
+  left: 16px;
+  width: 376px;
+  height: 356px;
+}
+
+.body {
+  width: 376px;
+  height: 356px;
+  font-size: 28px;
+  color: #e8e6df;
+}
+
+.prog-text {
+  position: absolute;
+  top: 398px;
+  left: 0px;
+  width: 408px;
+  height: 24px;
+  font-size: 17px;
+  color: #8a8d9c;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  top: 140px;
+  left: 44px;
+  width: 320px;
+  height: 180px;
+  border-radius: 24px;
+  background-color: #1a1c26;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-text {
+  width: 288px;
+  height: 76px;
+  font-size: 22px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.overlay-btn {
+  width: 180px;
+  height: 56px;
+  border-radius: 28px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* 底部四键(阅读/目录共用):88x52,够大好点 */
+.ctrl-btn {
+  position: absolute;
+  top: 424px;
+  width: 88px;
+  height: 52px;
+  border-radius: 26px;
+  justify-content: center;
+  align-items: center;
+}
+
+.ctrl-1 { left: 16px; }
+.ctrl-2 { left: 112px; }
+.ctrl-3 { left: 208px; }
+.ctrl-4 { left: 304px; }
+
+.ctrl-text {
+  font-size: 22px;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* ===== 目录 ===== */
+.toc-page {
+  width: 408px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.toc-title {
+  position: absolute;
+  top: 8px;
+  left: 0px;
+  width: 408px;
+  height: 40px;
+  font-size: 28px;
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+}
+
+.toc-back {
+  position: absolute;
+  top: 6px;
+  left: 312px;
+  width: 84px;
+  height: 46px;
+  border-radius: 23px;
+  background-color: #22242f;
+  justify-content: center;
+  align-items: center;
+}
+
+.toc-info {
+  position: absolute;
+  top: 52px;
+  left: 0px;
+  width: 408px;
+  height: 26px;
+  font-size: 18px;
+  color: #8a8d9c;
+  text-align: center;
+}
+
+.toc-rows {
+  position: absolute;
+  top: 86px;
+  left: 16px;
+  width: 376px;
+  height: 326px;
+  flex-direction: column;
+}
+
+.toc-row {
+  width: 376px;
+  height: 58px;
+  border-radius: 16px;
+  background-color: #15161f;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.toc-row-text {
+  width: 344px;
+  height: 34px;
+  font-size: 23px;
+  color: #e8e6df;
+  margin-left: 18px;
+}
+
+.toc-retry {
+  position: absolute;
+  top: 200px;
+  left: 114px;
+  width: 180px;
+  height: 60px;
+  border-radius: 30px;
+  justify-content: center;
+  align-items: center;
+}
